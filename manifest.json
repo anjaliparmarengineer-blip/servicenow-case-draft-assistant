@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "ServiceNow Case Draft Assistant",
+  "version": "1.0.0",
+  "description": "Extracts case title and latest Additional comment from ServiceNow CSM/FSM Workspace, and helps draft internal notes.",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://bentleysystems.service-now.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://bentleysystems.service-now.com/*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://bentleysystems.service-now.com/*"],
+      "js": ["utils.js", "content.js"],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SN Case Draft Assistant"
+  },
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+
+  "icons": {}
+}

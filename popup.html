@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <h1 class="popup-title">SN Case Draft Assistant</h1>
+
+    <!-- Section 1: Active Case Context -->
+    <section class="section" id="section-case">
+      <h2 class="section-heading">Active Case</h2>
+      <div class="field">
+        <span class="field-label">Number:</span>
+        <span class="field-value" id="case-number">Not detected yet</span>
+      </div>
+      <div class="field">
+        <span class="field-label">Title:</span>
+        <span class="field-value" id="case-title">Waiting for title&hellip;</span>
+      </div>
+      <div class="field debug-only" id="sysid-row" style="display:none;">
+        <span class="field-label">sys_id:</span>
+        <span class="field-value mono" id="case-sysid">&mdash;</span>
+      </div>
+    </section>
+
+    <!-- Section 2: Latest Additional Comment -->
+    <section class="section" id="section-comment">
+      <h2 class="section-heading">Latest Additional Comment</h2>
+      <div id="comment-meta" class="comment-meta" style="display:none;">
+        <span id="comment-time" class="comment-time"></span>
+        <span id="comment-author" class="comment-author"></span>
+      </div>
+      <div id="comment-body" class="comment-body">No additional comments found</div>
+    </section>
+
+    <!-- Section 3: Draft (Editable) -->
+    <section class="section" id="section-draft">
+      <h2 class="section-heading">Internal Note Draft</h2>
+      <textarea id="draft-textarea" rows="8" placeholder="Draft will appear here once case data is loaded..."></textarea>
+    </section>
+
+    <!-- Section 4: Actions -->
+    <section class="section actions">
+      <button id="btn-insert" class="btn btn-primary">Insert into Internal Notes</button>
+      <button id="btn-copy" class="btn btn-secondary">Copy Draft</button>
+      <button id="btn-refresh" class="btn btn-ghost">Refresh</button>
+    </section>
+
+    <div id="status-bar" class="status-bar"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

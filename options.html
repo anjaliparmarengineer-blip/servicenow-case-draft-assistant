@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SN Case Draft Assistant — Options</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #f5f7fa;
+      padding: 32px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0056b3;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #0056b3;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    label.inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-family: "SF Mono", "Consolas", "Monaco", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #0056b3;
+      box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.15);
+    }
+    input[type="text"] {
+      width: 260px;
+      padding: 6px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-size: 13px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #0056b3;
+      box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.15);
+    }
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+    .hint {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    .placeholder-list {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 6px;
+      padding-left: 16px;
+    }
+    .placeholder-list li { margin-bottom: 2px; }
+    .placeholder-list code {
+      background: #e5e7eb;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 11.5px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .btn {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-primary { background: #0056b3; color: #fff; }
+    .btn-primary:hover { background: #004494; }
+    .btn-secondary { background: #e5e7eb; color: #374151; }
+    .btn-secondary:hover { background: #d1d5db; }
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      min-height: 20px;
+    }
+    .status.success { color: #059669; }
+    .status.error { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>SN Case Draft Assistant — Options</h1>
+
+  <div class="form-group">
+    <label for="template">Draft Template</label>
+    <textarea id="template"></textarea>
+    <ul class="placeholder-list">
+      <li><code>{{number}}</code> — Case number (e.g., CS0559328)</li>
+      <li><code>{{short_description}}</code> — Case title</li>
+      <li><code>{{comment_time}}</code> — Timestamp of latest Additional comment</li>
+      <li><code>{{comment_text}}</code> — Body of latest Additional comment</li>
+    </ul>
+  </div>
+
+  <div class="form-group">
+    <label for="journalFieldName">Journal Field Name</label>
+    <input type="text" id="journalFieldName" value="comments">
+    <p class="hint">The journal field to look for in timeline entries. Default: <code>comments</code> (Additional comments).</p>
+  </div>
+
+  <div class="form-group">
+    <label class="inline">
+      <input type="checkbox" id="debugMode">
+      Enable debug mode
+    </label>
+    <p class="hint">Shows sys_id in popup and logs extraction details to the browser console.</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="btn-save">Save</button>
+    <button class="btn btn-secondary" id="btn-reset">Reset to Defaults</button>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
